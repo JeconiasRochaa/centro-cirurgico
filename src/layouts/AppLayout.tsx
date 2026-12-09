@@ -10,6 +10,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useIdentity } from '@/hooks/useIdentity';
 import { useMirrorSync } from '@/hooks/useMirrorSync';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
+import { useTheme } from '@/hooks/useTheme';
+import EfeitosNatal, { NatalToggle, useNatal } from '@/components/natal/EfeitosNatal';
 import { UserMenu } from '@/components/common/UserMenu';
 import type { Feature } from '@/utils/permissions';
 
@@ -58,6 +60,8 @@ export default function AppLayout() {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   useMirrorSync();
+  const natal = useNatal();
+  const { theme } = useTheme();
 
   const entries = MENU.map((e) => (e.children ? { ...e, children: e.children.filter((c) => can(c.feature)) } : e))
     .filter((e) => (e.children ? e.children.length > 0 : can((e as Leaf).feature)));
@@ -117,6 +121,7 @@ export default function AppLayout() {
 
   return (
     <div className="flex min-h-screen">
+      {natal.ativo && <><EfeitosNatal camada="pisca-compacto" /><EfeitosNatal camada="neve-app" tema={theme} /></>}
       <aside className="hidden w-64 shrink-0 md:block"><div className="fixed inset-y-0 w-64">{sidebar}</div></aside>
       {open && <div className="fixed inset-0 z-40 md:hidden"><div className="absolute inset-0 bg-slate-900/60" onClick={() => setOpen(false)} /><div className="absolute inset-y-0 left-0 w-72 shadow-2xl">{sidebar}</div></div>}
       <div className="flex min-w-0 flex-1 flex-col">
@@ -125,7 +130,7 @@ export default function AppLayout() {
             <button className="rounded p-2 text-slate-600 hover:bg-slate-200/60 md:hidden" aria-label={open ? 'Fechar menu' : 'Abrir menu'} onClick={() => setOpen((v) => !v)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
             <div className="hidden truncate text-sm font-medium text-slate-500 md:block">{identity.hospitalName}</div>
           </div>
-          <div className="flex items-center gap-2"><ThemeToggle className="btn-secondary btn-sm !rounded-full !p-2" /><UserMenu /></div>
+          <div className="flex items-center gap-2"><NatalToggle className="btn-secondary btn-sm !rounded-full !p-2" /><ThemeToggle className="btn-secondary btn-sm !rounded-full !p-2" /><UserMenu /></div>
         </header>
         <main className="min-w-0 flex-1 px-4 py-4 md:px-6 lg:px-8"><Suspense fallback={<div className="py-16"><Spinner /></div>}><Outlet /></Suspense></main>
       </div>

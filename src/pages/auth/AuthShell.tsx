@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Activity, LineChart, Stethoscope } from 'lucide-react';
 import { OperatingRoomIllustration } from '@/components/common/OperatingRoomIllustration';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
+import EfeitosNatal, { NatalToggle, useNatal } from '@/components/natal/EfeitosNatal';
 
 /**
  * Imagem do login embutida no código (base64 no build): coloque src/assets/login-bg.(jpg|jpeg|png|webp).
@@ -12,6 +13,7 @@ const found = import.meta.glob('/src/assets/login-bg.{jpg,jpeg,png,webp}', { eag
 const LOGIN_IMAGE: string | undefined = Object.values(found)[0];
 
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
+  const natal = useNatal();
   return (
     <div className="grid min-h-screen bg-white dark:bg-night-card lg:grid-cols-[minmax(0,1.9fr)_minmax(25rem,1fr)]">
       {/* Lado da imagem: ocupa a maior parte da tela; o texto de boas-vindas fica sobre uma faixa escura na base */}
@@ -20,6 +22,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
           ? <img src={LOGIN_IMAGE} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
           : <div aria-hidden className="absolute inset-x-0 top-0 flex h-[62%] items-center justify-center p-10"><OperatingRoomIllustration className="w-full max-w-xl drop-shadow-xl" /></div>}
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-brand-900/95 via-brand-900/45 to-transparent" />
+        {natal.ativo && <EfeitosNatal camada="hero" />}
         <div className="absolute inset-x-0 bottom-0 p-10 text-white xl:p-14">
           <h2 className="max-w-2xl text-4xl font-bold leading-tight tracking-tight xl:text-5xl">Bem-vindo ao seu ambiente cirúrgico.</h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-white/80">Centralize cirurgias, prontuários e o acompanhamento em tempo real em uma plataforma segura, feita para a rotina do centro cirúrgico.</p>
@@ -38,7 +41,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
             <div className="text-xl font-extrabold tracking-tight text-brand">ExaGestão</div>
             <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">Centro Cirúrgico</div>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2"><NatalToggle /><ThemeToggle /></div>
         </div>
 
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">
