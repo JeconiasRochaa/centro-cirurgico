@@ -34,10 +34,7 @@ export async function login(identifier: string, password: string, persistent = f
     await signOut(auth);
     throw new AppError('Este usuário está inativo ou sem permissão de acesso. Procure o administrador.', 'app/no-profile');
   }
-  if (persistent && profile.role !== 'painel_tv' && profile.role !== 'painel_espera') {
-    await signOut(auth);
-    throw new AppError('"Manter conectado" é permitido apenas para contas de painel.', 'app/persistent-not-allowed');
-  }
+ 
   return profile;
 }
 
