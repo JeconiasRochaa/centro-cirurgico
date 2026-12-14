@@ -33,4 +33,4 @@ export function setAuthPersistence(persistent: boolean) {
 }
 
 export const LOGIN_EMAIL_DOMAIN = (env.VITE_LOGIN_EMAIL_DOMAIN as string) || 'usuarios.hrpi.local';
-export const IDLE_TIMEOUT_MIN = Number(env.VITE_IDLE_TIMEOUT_MIN) || 30;
+export const IDLE_TIMEOUT_MIN = Number(env.VITE_IDLE_TIMEOUT_MIN) || 2880;
