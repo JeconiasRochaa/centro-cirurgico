@@ -21,7 +21,7 @@ export default function LoginPage() {
   const loc = useLocation();
   const [error, setError] = useState<string | null>(null);
   const [show, setShow] = useState(false);
-  const [persistent, setPersistent] = useState(false);
+  const [persistent, setPersistent] = useState(true);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginForm>({ resolver: zodResolver(loginSchema) });
 
   if (!loading && profile) return <Navigate to={homeFor(profile.role)} replace />;
@@ -38,7 +38,7 @@ export default function LoginPage() {
 
   return (
     <AuthShell title="Entrar no sistema" subtitle="Utilize suas credenciais para continuar para a área inicial e escolher seu destino.">
-      {expired && <div className="mb-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800" role="alert">Sua sessão foi encerrada por inatividade. Entre novamente.</div>}
+      {expired && <div className="mb-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800" role="alert">Sua sessão expirou. Entre novamente.</div>}
       {error && <div className="mb-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</div>}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3" noValidate>
         <Field label="Usuário" error={errors.identifier?.message}>
@@ -50,7 +50,7 @@ export default function LoginPage() {
             <button type="button" className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500" onClick={() => setShow((s) => !s)} aria-label={show ? 'Ocultar senha' : 'Mostrar senha'}>{show ? <EyeOff size={18} /> : <Eye size={18} />}</button>
           </div>
         </Field>
-        <label className="flex items-center gap-2 text-xs text-slate-500"><input type="checkbox" checked={persistent} onChange={(e) => setPersistent(e.target.checked)} /> Manter conectado (somente aparelhos de painel/TV)</label>
+        <label className="flex items-center gap-2 text-xs text-slate-500"><input type="checkbox" checked={persistent} onChange={(e) => setPersistent(e.target.checked)} /> Manter conectado por 48 horas</label>
         <Button type="submit" className="btn-primary w-full py-3 text-base" loading={isSubmitting}>Entrar</Button>
       </form>
       <div className="mt-3 text-center text-sm"><Link to="/recuperar-senha" className="text-brand underline">Esqueci minha senha</Link></div>
